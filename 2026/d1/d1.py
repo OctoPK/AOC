@@ -14,5 +14,11 @@ with open("input") as f:
     top_3 = dico_trier[:3]
     result = math.prod((el[0] for el in top_3))
 
-    print(f"Résultat du premier jour partie 1 : {result}")
+    print(f"Résultat du premier jour partie 1 : {result}") # 33712536
 
+# part two
+
+dico_trier = sorted(dico.items(), key=lambda x: x[1], reverse=False)
+top_3 = dico_trier[:3]
+result = math.prod((el[0] for el in top_3))
+print(f"Résultat du premier jour partie 2 : {result}") # 39373224
