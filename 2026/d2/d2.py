@@ -1,4 +1,5 @@
 # part one
+import time
 
 waypoint_patter = ['r', 'o', 'y', 'g', 'b', 'v']
 index = 0
@@ -52,4 +53,4 @@ with open("input") as f:
         distance, index = get_distance(best_distance[0], index)
         dico[best_distance[0]] -= 1
         total_distance += distance
-    print(f"Distance part two : {total_distance}")
+    print(f"Distance part two : {total_distance}") # 6493
