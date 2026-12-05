@@ -21,5 +21,16 @@ with open("input") as f:
         total_instruction += p
 
 
-print(f"Nombre d'instruction : {total_instruction}") # 8126
+print(f"Nombre d'instruction part one : {total_instruction}") # 8126
 
+# part two
+
+total_instruction = 0
+
+with open("input") as f:
+    string = ""
+    for line in f:
+        string += line.strip().rstrip("\n")
+    total_instruction = get_nb_instruction(string)
+
+print(f"Nombre d'instruction part two : {total_instruction}") # 8126
