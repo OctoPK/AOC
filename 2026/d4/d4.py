@@ -1,5 +1,8 @@
 # part one
 
+# Je ne prend pas des blocs de taille p, mais je prend chaque début d'un bloc p donc je prend chaque colonne
+# et je regarde si, il y a le même character (avec le set, les mêmes characters sont regroupé au même endroit donc, il me reste juste
+# à regarder si elle est de taille <= 1 car les ? sont retiré de l'équation, donc si la ligne est rempli de ?, alors le set serais vide
 def get_nb_instruction(line):
     for p in range(1, len(line)+1, 1):
         i = 0
