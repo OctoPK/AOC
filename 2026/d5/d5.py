@@ -1,4 +1,6 @@
 import itertools
+from collections import deque
+
 # part one
 
 exemple = "[9] [*9] [/2] [1->9] [oct] [bksp]"
@@ -38,14 +40,7 @@ def divide_number(value: object, button: object):
     return int(value // button)
 
 def replace_number(value: object, button: tuple[object, object]):
-    new_value = ""
-    for digit in str(value):
-        if int(digit) == button[0]:
-            new_value += str(button[1])
-        else:
-            new_value += digit
-    return int(new_value)
-
+    return int(str(value).replace(str(button[0]), str(button[-1])))
 
 def to_octal_representation(value: object, arg=None):
     return int(format(int(value), "o"))
@@ -68,10 +63,33 @@ def get_sum_number_reachable(dict_buttons: dict):
 
     return sum(set_value)
 
-print(f"(exemple) Somme de tout les nombres possibles : {get_sum_number_reachable(parse_buttons(exemple))}")
+print(f"(exemple) Somme de tout les nombres possibles en 3 bouttons maximun : {get_sum_number_reachable(parse_buttons(exemple))}")
 
 with open("input") as f:
     buttons = parse_buttons(f.read().strip().rstrip("\n"))
     sum_reachable_number = get_sum_number_reachable(buttons)
 
-    print(f"(input part one) Somme de tout les nombres possibles : {sum_reachable_number}") # 21505
+    print(f"(input part one) Somme de tout les nombres possibles en 3 bouttons maximun: {sum_reachable_number}") # 21505
+
+# part two
+
+def get_sum_number_reachable2(dict_buttons: dict):
+    set_value = set()
+    set_value.add(0)
+    bfs_deque = deque()
+    bfs_deque.append(0)
+    while bfs_deque:
+        el = bfs_deque.popleft()
+        for buttons in dict_buttons.values():
+            tmp = buttons[0](el, buttons[1])
+            if tmp <= 9999 and tmp not in set_value:
+                bfs_deque.append(tmp)
+                set_value.add(tmp)
+    return sum(set_value)
+
+print(f"(exemple) Somme de tout les nombres possibles : {get_sum_number_reachable2(parse_buttons(exemple))}")
+
+with open("input") as f:
+    buttons = parse_buttons(f.read().strip().rstrip("\n"))
+    sum_reachable_number = get_sum_number_reachable2(buttons)
+    print(f"(input part two) Somme de tout les nombres possibles : {sum_reachable_number}") # 39105514
