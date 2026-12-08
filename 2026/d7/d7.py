@@ -1,6 +1,7 @@
 # part one
 from functools import cache
 from collections import deque, defaultdict
+import z3
 
 dico_coordinate = dict()
 
@@ -46,7 +47,7 @@ def position(nom):
     assert False, "Il y a une erreur quelque part"
 
 
-print(position("SHOVEL")) # 19379,10762
+print(f"Position de SHOVEL : {position("SHOVEL")}") # 19379,10762
 
 # part two
 
@@ -98,17 +99,46 @@ def position_part_two(nom_to_find):
     print(len(known_coordinate), len(dico_coordinate_equation_mention))
     return known_coordinate[nom_to_find]
 
+# try:
+#     print(position_part_two("X"))
+# finally:
+#     print(dico_coordinate_equation_mention.get("X"))
+#     print(dico_coordinate_equation_mention.get("GWSP"))
+#     print(dico_coordinate_equation_mention.get("NGNWH"))
+#     print(dico_coordinate_equation_mention.get("NBG"))
+#     print(dico_coordinate_equation_mention.get("RTDM"))
+#     print(dico_coordinate_equation_mention.get("FDSR"))
+#     print(dico_coordinate_equation_mention.get("SHNCNW"))
+#     print(dico_coordinate_equation_mention.get("PCSH"))
 
+variables = {}
 
-try:
-    print(position_part_two("X"))
-finally:
-    print(dico_coordinate_equation_mention.get("X"))
-    print(dico_coordinate_equation_mention.get("GWSP"))
-    print(dico_coordinate_equation_mention.get("NGNWH"))
-    print(dico_coordinate_equation_mention.get("NBG"))
-    print(dico_coordinate_equation_mention.get("RTDM"))
-    print(dico_coordinate_equation_mention.get("FDSR"))
-    print(dico_coordinate_equation_mention.get("SHNCNW"))
-    print(dico_coordinate_equation_mention.get("PCSH"))
+def point(nom):
+    if nom not in variables:
+        variables[nom] = (z3.Int(nom + "_x"), z3.Int(nom + "_y"))
+    return variables[nom]
 
+solver = z3.Solver()
+
+with open("input") as f:
+    for line in f:
+        s = line.rstrip("\n").split(" ")
+        if s[2] == "at":
+            x, y = map(int, s[3].split(","))
+            zx, zy = point(s[0])
+            solver.add(zx == x, zy == y)
+        elif s[3] == "from":
+            dx, dy = map(int, s[2].split(","))
+            zx, zy = point(s[0])
+            ax, ay = point(s[4])
+            solver.add(zx == ax + dx, zy == ay + dy)
+        elif s[2] == "between":
+            zx, zy = point(s[0])
+            ax, ay = point(s[3])
+            bx, by = point(s[5])
+            solver.add(zx == (ax + bx) / 2, zy == (ay + by) / 2)
+
+assert solver.check() == z3.sat
+model = solver.model()
+x, y = point("X")
+print(f"Position de X : {model[x]}, {model[y]}")
