@@ -36,4 +36,4 @@ with open("input") as f:
         string += line.strip().rstrip("\n")
     total_instruction = get_nb_instruction(string)
 
-print(f"Nombre d'instruction part two : {total_instruction}") # 8126
+print(f"Nombre d'instruction part two : {total_instruction}") # 1746
