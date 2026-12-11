@@ -1,7 +1,5 @@
 import re
 
-operations = dict()
-
 acc = 2026
 
 with open("input") as f:
@@ -28,3 +26,12 @@ with open("input") as f:
             if m2 is not None:
                 acc += int(m2.groups()[0])
     print(f"L'id de la localisation du jour 1 est : {acc}") # 12252155
+
+# autre solutions pour la partie 1
+acc = 2026
+
+with open("input") as f:
+    for line in f:
+        line = line.rstrip("\n")
+        exec(line + " else acc" if 'if' in line else line)
+print(f"L'id de la localisation du jour 1 est : {acc}") # 12252155
